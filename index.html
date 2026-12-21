@@ -3265,7 +3265,7 @@
         Some answers will be printed in the issue and posted on
         <a href="https://www.instagram.com/login.mag/" target="_blank" rel="noopener noreferrer">@login.mag</a>.
       </p>
-      <div class="stage-due">Submissions close December 18, 2026</div>
+      <div class="stage-due">Submissions close December 21, 2026 at 8:30 PM ET</div>
 
       <form class="submit-form future-form" id="futureForm" method="POST" action="https://api.web3forms.com/submit">
         <input type="hidden" name="access_key" value="37dcff78-3fb7-4070-a156-7356b51e2704">
@@ -4711,12 +4711,13 @@ function sendViaWeb3Forms(form, btn, status, okMessage) {
 }());
 
 /* ── FUTURE FORM ─────────────────────────────────────────────
-   "What will the future look like?" Closes at the end of December 18, 2026
-   (the visitor's local time); after that the form is swapped for a note. */
+   "What will the future look like?" Reopened until 8:30 PM Eastern on
+   December 21, 2026 (the same moment everywhere); after that the form is
+   swapped for a note. */
 (function () {
   const form = document.getElementById("futureForm");
   if (!form) return;
-  const CLOSES = new Date(2026, 11, 19);          // midnight after Dec 18
+  const CLOSES = new Date("2026-12-21T20:30:00-05:00");   // 8:30 PM ET
   if (Date.now() >= CLOSES.getTime()) {
     document.getElementById("future")?.classList.add("is-closed");
     return;
